@@ -1,0 +1,23 @@
+pg_stat_statements_summary:
+  query: |
+    SELECT
+      datname,
+      sum(calls)               AS calls,
+      sum(total_exec_time)     AS total_exec_time_ms,
+      sum(rows)                AS rows
+    FROM pg_stat_statements
+    JOIN pg_database ON pg_database.oid = pg_stat_statements.dbid
+    GROUP BY datname;
+  metrics:
+    - datname:
+        usage: "LABEL"
+        description: "Database name"
+    - calls:
+        usage: "COUNTER"
+        description: "Total calls across all statements"
+    - total_exec_time_ms:
+        usage: "COUNTER"
+        description: "Total execution time (ms) across all statements"
+    - rows:
+        usage: "COUNTER"
+        description: "Total rows returned across all statements"
